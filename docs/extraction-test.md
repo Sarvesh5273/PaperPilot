@@ -1,11 +1,11 @@
 # Extraction Pipeline Robustness Test
 
-To ensure that PaperPilot's WebMCP extraction pipeline is production-grade and not just hardcoded for a demo, we ran a batch test across 20 distinct, seminal AI papers ranging from 2013 to late 2023. 
+We ran PaperPilot's extraction pipeline over 20 well-known AI papers from arXiv, published between 2013 and late 2023. 
 
 Because arXiv papers have highly variable formatting (different LaTeX macros, missing `<article>` tags, varying header styles for bibliographies), naive extraction often fails or feeds ChatGPT garbage data (like raw bibliography strings instead of conclusions). 
 
 ## Methodology
-The test bypassed standard API limits to aggressively fetch HTML from arXiv/ar5iv. It applied our custom WebMCP truncation rules, grammar-aware sentence splitting `(?<=[a-z]{3,}[.!?])`, and regex targeting to extract four critical dimensions: **Methodology**, **Key Claims**, **Limitations**, and **Conclusion**.
+The test fetched each paper's HTML from arXiv/ar5iv. It applied our custom WebMCP truncation rules, grammar-aware sentence splitting `(?<=[a-z]{3,}[.!?])`, and regex targeting to extract four critical dimensions: **Methodology**, **Key Claims**, **Limitations**, and **Conclusion**.
 
 ### Results: Extraction Metrics
 
